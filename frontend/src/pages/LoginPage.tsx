@@ -1,8 +1,7 @@
 import { FormEvent, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
-import { Building2, KeyRound, ShieldAlert, Stethoscope } from "lucide-react";
+import { KeyRound, ShieldAlert, Stethoscope } from "lucide-react";
 
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -16,84 +15,18 @@ import { Select } from "@/components/ui/select";
 import { useAuth } from "@/context/AuthContext";
 import { api } from "@/lib/api";
 
-const IS_DEV = import.meta.env.DEV;
-
-const DEV_DEMO_ACCOUNTS = [
-  {
-    label: "Northside · SUPER_ADMIN",
-    clinic_slug: "northside-clinic",
-    email: "superadmin@northside.example.org",
-    role: "SUPER_ADMIN",
-  },
-  {
-    label: "Northside · CLINIC_ADMIN",
-    clinic_slug: "northside-clinic",
-    email: "admin@northside.example.org",
-    role: "CLINIC_ADMIN",
-  },
-  {
-    label: "Northside · DOCTOR",
-    clinic_slug: "northside-clinic",
-    email: "doctor@northside.example.org",
-    role: "DOCTOR",
-  },
-  {
-    label: "Northside · SPECIALIST (Cardiology)",
-    clinic_slug: "northside-clinic",
-    email: "cardio@northside.example.org",
-    role: "SPECIALIST",
-  },
-  {
-    label: "Northside · PATIENT",
-    clinic_slug: "northside-clinic",
-    email: "patient@northside.example.org",
-    role: "PATIENT",
-  },
-  {
-    label: "Metro Heart · CLINIC_ADMIN",
-    clinic_slug: "metro-heart",
-    email: "admin@metroheart.example.org",
-    role: "CLINIC_ADMIN",
-  },
-  {
-    label: "Metro Heart · DOCTOR",
-    clinic_slug: "metro-heart",
-    email: "doctor@metroheart.example.org",
-    role: "DOCTOR",
-  },
-  {
-    label: "Metro Heart · SPECIALIST (Neurology)",
-    clinic_slug: "metro-heart",
-    email: "neuro@metroheart.example.org",
-    role: "SPECIALIST",
-  },
-  {
-    label: "Metro Heart · PATIENT",
-    clinic_slug: "metro-heart",
-    email: "patient@metroheart.example.org",
-    role: "PATIENT",
-  },
-];
-
 type AuthTab = "login" | "register_clinic" | "register_patient" | "forgot";
 
 export function LoginPage() {
   const { setSession } = useAuth();
   const [tab, setTab] = useState<AuthTab>("login");
-  const [demoClinicFilter, setDemoClinicFilter] = useState<
-    "northside-clinic" | "metro-heart" | "all"
-  >("northside-clinic");
   const [validationError, setValidationError] = useState<string | null>(null);
   const [infoBanner, setInfoBanner] = useState<string | null>(null);
 
   // Login state
-  const [clinicSlug, setClinicSlug] = useState(
-    IS_DEV ? "northside-clinic" : ""
-  );
-  const [email, setEmail] = useState(
-    IS_DEV ? "doctor@northside.example.org" : ""
-  );
-  const [password, setPassword] = useState(IS_DEV ? "DemoPass123!" : "");
+  const [clinicSlug, setClinicSlug] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
   // Register Clinic state
   const [regClinicName, setRegClinicName] = useState("");
@@ -104,9 +37,7 @@ export function LoginPage() {
   const [regAdminPassword, setRegAdminPassword] = useState("");
 
   // Register Patient in Clinic state
-  const [patClinicSlug, setPatClinicSlug] = useState(
-    IS_DEV ? "northside-clinic" : ""
-  );
+  const [patClinicSlug, setPatClinicSlug] = useState("");
   const [patName, setPatName] = useState("");
   const [patEmail, setPatEmail] = useState("");
   const [patPassword, setPatPassword] = useState("");
@@ -114,9 +45,7 @@ export function LoginPage() {
   const [patSex, setPatSex] = useState("unspecified");
 
   // Forgot & Reset Password state
-  const [forgotSlug, setForgotSlug] = useState(
-    IS_DEV ? "northside-clinic" : ""
-  );
+  const [forgotSlug, setForgotSlug] = useState("");
   const [forgotEmail, setForgotEmail] = useState("");
   const [resetToken, setResetToken] = useState("");
   const [resetNewPassword, setResetNewPassword] = useState("");
@@ -259,8 +188,8 @@ export function LoginPage() {
         </p>
       </div>
 
-      <div className="grid w-full max-w-5xl gap-6 lg:grid-cols-5">
-        <Card className="lg:col-span-3">
+      <div className="w-full max-w-xl space-y-4">
+        <Card>
           <CardHeader className="space-y-3">
             <div className="flex flex-wrap gap-1.5 rounded-md border bg-muted/40 p-1 text-xs">
               {(
@@ -547,93 +476,12 @@ export function LoginPage() {
           </CardContent>
         </Card>
 
-        <Card className="lg:col-span-2">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
-              <Building2 className="h-4 w-4 text-primary" />
-              {IS_DEV ? "Dev-Only Demo Accounts" : "Multi-Tenant Security"}
-            </CardTitle>
-            <CardDescription>
-              {IS_DEV
-                ? "Seeded in development mode only across two clinics and all 5 roles (password: DemoPass123!)."
-                : "Sign in with your clinic administrator-issued credentials."}
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            {IS_DEV ? (
-              <div className="space-y-2.5">
-                <div className="flex gap-1 rounded-md border bg-muted/40 p-1 text-xs">
-                  {(
-                    [
-                      ["northside-clinic", "Northside (5)"],
-                      ["metro-heart", "Metro Heart (4)"],
-                      ["all", "All (9)"],
-                    ] as const
-                  ).map(([filterId, filterLabel]) => (
-                    <button
-                      key={filterId}
-                      type="button"
-                      onClick={() => setDemoClinicFilter(filterId)}
-                      className={`flex-1 rounded px-2 py-1 font-medium transition-colors ${
-                        demoClinicFilter === filterId
-                          ? "bg-background text-foreground shadow-sm"
-                          : "text-muted-foreground hover:text-foreground"
-                      }`}
-                    >
-                      {filterLabel}
-                    </button>
-                  ))}
-                </div>
-                <div className="space-y-1.5">
-                  {DEV_DEMO_ACCOUNTS.filter(
-                    (acct) =>
-                      demoClinicFilter === "all" ||
-                      acct.clinic_slug === demoClinicFilter
-                  ).map((acct) => {
-                    const isSelected =
-                      clinicSlug === acct.clinic_slug && email === acct.email;
-                    return (
-                      <button
-                        key={`${acct.clinic_slug}-${acct.email}`}
-                        type="button"
-                        onClick={() => {
-                          switchTab("login");
-                          setClinicSlug(acct.clinic_slug);
-                          setEmail(acct.email);
-                          setPassword("DemoPass123!");
-                        }}
-                        className={`flex w-full items-center justify-between rounded-md border px-2.5 py-2 text-left text-xs transition-colors hover:bg-accent ${
-                          isSelected
-                            ? "border-primary bg-primary/5 ring-1 ring-primary/20"
-                            : ""
-                        }`}
-                      >
-                        <div className="min-w-0 pr-2">
-                          <div className="truncate font-medium">
-                            {acct.label}
-                          </div>
-                          <div className="truncate text-muted-foreground">
-                            {acct.email}
-                          </div>
-                        </div>
-                        <Badge variant="secondary" className="shrink-0">
-                          {acct.role}
-                        </Badge>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            ) : null}
-
-            <div className="flex items-start gap-2 rounded-md border border-amber-200 bg-amber-50 p-2.5 text-xs text-amber-900">
-              <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
-              <span>
-                Decision-support triage & routing only. This platform never performs clinical diagnosis.
-              </span>
-            </div>
-          </CardContent>
-        </Card>
+        <div className="flex items-start gap-2 rounded-md border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+          <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
+          <span>
+            Decision-support triage &amp; routing only. This platform never performs clinical diagnosis.
+          </span>
+        </div>
       </div>
     </div>
   );
