@@ -1,0 +1,28 @@
+databases:
+  - name: telemed-db
+    plan: free
+    databaseName: telemed_db
+    user: telemed_user
+
+services:
+  - type: web
+    name: telemed-platform
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: development
+      - key: SEED_DEMO_DATA
+        value: "true"
+      - key: STORAGE_BACKEND
+        value: local
+      - key: SECRET_KEY
+        generateValue: true
+      - key: BACKEND_CORS_ORIGINS
+        value: '["*"]'
+      - key: DATABASE_URL
+        fromDatabase:
+          name: telemed-db
+          property: connectionString
