@@ -1,5 +1,4 @@
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8000/api/v1";
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "/api/v1";
 
 export type UserRole =
   | "super_admin"
@@ -120,13 +119,13 @@ export interface TriageRule {
   clinical_source: string;
   is_unvalidated: boolean;
   status:
-    | "draft"
-    | "medical_review"
-    | "approved"
-    | "active"
-    | "retired"
-    | "rolled_back"
-    | string;
+  | "draft"
+  | "medical_review"
+  | "approved"
+  | "active"
+  | "retired"
+  | "rolled_back"
+  | string;
   condition_json: Record<string, unknown>;
   priority_delta: number;
   target_acuity: PriorityLevel | string;
