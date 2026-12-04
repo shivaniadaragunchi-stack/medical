@@ -173,11 +173,6 @@ export function AppLayout() {
               );
             })}
           </nav>
-
-          <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
-            <strong>Decision-Support Only:</strong> Triage acuity & routing
-            assist licensed clinicians and do not provide clinical diagnoses.
-          </div>
         </aside>
 
         <main className="min-w-0 flex-1">

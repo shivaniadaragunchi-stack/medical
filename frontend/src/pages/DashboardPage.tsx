@@ -5,7 +5,6 @@ import {
   FileText,
   MessageSquare,
   RefreshCw,
-  ShieldAlert,
   ShieldCheck,
   Stethoscope,
   Users,
@@ -313,18 +312,6 @@ export function DashboardPage() {
                 </div>
               )
             )}
-          </div>
-        </CardContent>
-      </Card>
-
-      <Card className="border-amber-200 bg-amber-50/70">
-        <CardContent className="flex items-start gap-3 py-4 text-sm text-amber-950">
-          <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" />
-          <div>
-            <strong>Clinical Decision-Support Boundary:</strong> Triage acuity
-            scores, red-flag alerts, and specialist routing recommendations are
-            non-diagnostic decision-support tools intended solely to prioritize
-            queues. Licensed clinician review is always required.
           </div>
         </CardContent>
       </Card>
