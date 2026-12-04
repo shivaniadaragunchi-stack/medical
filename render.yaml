@@ -26,3 +26,4 @@ services:
         fromDatabase:
           name: telemed-db
           property: connectionString
+
